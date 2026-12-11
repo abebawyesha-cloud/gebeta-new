@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,93 +7,178 @@
 <title>Gebeta | Ethiopia Marketplace</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f6f7;color:#222}
-header{background:#087a3e;color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:bold}
-.header-actions{display:flex;gap:10px}
-button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;font-weight:bold}
+body{font-family:Arial,sans-serif;background:#f4f5f6;color:#222;padding-bottom:75px}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.topbar{background:#087a3e;color:white;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:800}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-actions button{padding:9px 12px;border-radius:7px;font-weight:bold}
 .login{background:white;color:#087a3e}
 .post{background:#ffd54f;color:#222}
-.hero{background:#087a3e;color:white;padding:35px 5%;text-align:center}
-.hero h1{font-size:30px;margin-bottom:12px}
-.hero p{margin-bottom:20px}
-.search{max-width:850px;margin:auto;display:flex;gap:8px;background:white;padding:7px;border-radius:9px}
-.search input{min-width:0;flex:1;padding:13px;border:0;outline:0;font-size:15px}
-.search button{background:#ffd54f}
-.container{max-width:1200px;margin:auto;padding:25px 4%}
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.category{background:white;padding:18px 8px;text-align:center;border-radius:10px;box-shadow:0 2px 8px #0000000d;font-size:14px}
-.category span{display:block;font-size:27px;margin-bottom:8px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #00000012}
-.product-image{height:155px;background:#e8eee9;display:flex;align-items:center;justify-content:center;font-size:50px}
-.product-info{padding:13px}
-.product-info h3{font-size:15px;margin-bottom:9px}
-.price{color:#087a3e;font-size:18px;font-weight:bold}
-.location{color:#777;font-size:12px;margin-top:8px}
-footer{background:#123c2d;color:white;text-align:center;padding:30px 15px;margin-top:35px}
-@media(max-width:700px){
- .categories{grid-template-columns:repeat(3,1fr)}
- .products{grid-template-columns:repeat(2,1fr);gap:10px}
- .product-image{height:125px}
- .hero h1{font-size:23px}
- .search{flex-wrap:wrap}
- .search input{flex-basis:100%}
- header{padding:13px 4%}
+.search-area{background:#087a3e;padding:10px 15px 22px}
+.search-box{background:white;border-radius:9px;display:flex;align-items:center;padding:5px 8px;gap:6px}
+.search-box input{border:0;outline:0;min-width:0;width:100%;padding:12px 5px;font-size:14px}
+.search-box button{background:#ffd54f;color:#222;padding:12px 15px;border-radius:7px;font-weight:bold}
+.location-line{color:white;font-size:13px;margin-top:12px}
+.page{max-width:1100px;margin:auto;padding:18px 14px}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.heading h2{font-size:19px}
+.heading a{font-size:13px;color:#087a3e;text-decoration:none;font-weight:bold}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category{background:white;border-radius:9px;padding:14px 5px;text-align:center;border:1px solid #eee;font-size:13px;font-weight:600}
+.category span{display:block;font-size:27px;margin-bottom:7px}
+.category:active{background:#e4f4e9}
+.section{margin-top:26px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.filter{white-space:nowrap;background:white;border:1px solid #ddd;border-radius:20px;padding:8px 13px;font-size:12px}
+.filter.active{background:#087a3e;color:white;border-color:#087a3e}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product{background:white;border-radius:9px;overflow:hidden;border:1px solid #eee;position:relative}
+.product-photo{height:145px;background:#e9eee9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover}
+.heart{position:absolute;right:8px;top:8px;background:white;border-radius:50%;width:30px;height:30px;font-size:17px}
+.product-info{padding:11px}
+.product-info h3{font-size:14px;font-weight:500;line-height:1.35;min-height:34px}
+.price{font-size:17px;font-weight:800;color:#087a3e;margin-top:7px}
+.product-location{font-size:11px;color:#777;margin-top:8px}
+.product-time{font-size:10px;color:#999;margin-top:5px}
+.empty{display:none;text-align:center;padding:25px;color:#777;grid-column:1/-1}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
+.nav-item{background:none;color:#666;font-size:10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-item span{font-size:20px}
+.nav-item.sell-nav{color:#087a3e;font-weight:bold}
+footer{background:#123c2d;color:white;text-align:center;padding:28px 15px;margin-top:30px}
+@media(min-width:750px){
+ .categories{grid-template-columns:repeat(6,1fr)}
+ .products{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .product-photo{height:190px}
+ .page{padding:25px}
 }
 </style>
 </head>
 <body>
 
-<header>
+<header class="topbar">
  <div class="logo">Gebeta 🇪🇹</div>
- <div class="header-actions">
-  <button class="login">Login</button>
-  <button class="post">＋ Post Ad</button>
+ <div class="top-actions">
+  <button class="login" onclick="alert('Login will be connected soon')">Login</button>
+  <button class="post" onclick="alert('Post Ad will be connected soon')">＋ Sell</button>
  </div>
 </header>
 
-<section class="hero">
- <h1>Buy and Sell Anything in Ethiopia</h1>
- <p>Discover products, services and great deals near you.</p>
- <div class="search">
-  <input type="text" placeholder="🔍 What are you looking for?">
-  <input type="text" placeholder="📍 Location">
-  <button>Search</button>
+<section class="search-area">
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="🔍 What are you looking for?">
+  <button onclick="searchProducts()">Search</button>
  </div>
+ <div class="location-line">📍 All Ethiopia　⌄</div>
 </section>
 
-<main class="container">
- <div class="section-title"><h2>Browse Categories</h2></div>
- <div class="categories">
-  <div class="category"><span>👕</span>Clothing</div>
-  <div class="category"><span>👟</span>Shoes</div>
-  <div class="category"><span>📱</span>Electronics</div>
-  <div class="category"><span>🏠</span>Home Goods</div>
-  <div class="category"><span>📚</span>Digital</div>
-  <div class="category"><span>🛠️</span>Services</div>
- </div>
+<main class="page">
 
- <section style="margin-top:35px">
-  <div class="section-title">
-   <h2>Featured Products</h2>
-   <a href="#">View all</a>
+ <section>
+  <div class="heading"><h2>Explore Categories</h2></div>
+  <div class="categories">
+   <button class="category" onclick="filterProducts('Clothing')"><span>👕</span>Clothing</button>
+   <button class="category" onclick="filterProducts('Shoes')"><span>👟</span>Shoes</button>
+   <button class="category" onclick="filterProducts('Electronics')"><span>📱</span>Electronics</button>
+   <button class="category" onclick="filterProducts('Home')"><span>🏠</span>Home Goods</button>
+   <button class="category" onclick="filterProducts('Digital')"><span>📚</span>Digital</button>
+   <button class="category" onclick="filterProducts('Services')"><span>🛠️</span>Services</button>
   </div>
-  <div class="products">
-   <div class="product"><div class="product-image">📱</div><div class="product-info"><h3>Smartphone</h3><div class="price">ETB 12,500</div><div class="location">📍 Addis Ababa</div></div></div>
-   <div class="product"><div class="product-image">👟</div><div class="product-info"><h3>Fashion Shoes</h3><div class="price">ETB 2,000</div><div class="location">📍 Hawassa</div></div></div>
-   <div class="product"><div class="product-image">🎒</div><div class="product-info"><h3>School Bag</h3><div class="price">ETB 1,200</div><div class="location">📍 Adama</div></div></div>
-   <div class="product"><div class="product-image">⌚</div><div class="product-info"><h3>Smart Watch</h3><div class="price">ETB 3,500</div><div class="location">📍 Addis Ababa</div></div></div>
+ </section>
+
+ <section class="section">
+  <div class="heading">
+   <h2>Featured Products</h2>
+   <a href="#" onclick="showAll();return false">View all →</a>
+  </div>
+
+  <div class="filters">
+   <button class="filter active" onclick="filterProducts('All',this)">All</button>
+   <button class="filter" onclick="filterProducts('Clothing',this)">Clothing</button>
+   <button class="filter" onclick="filterProducts('Shoes',this)">Shoes</button>
+   <button class="filter" onclick="filterProducts('Electronics',this)">Electronics</button>
+   <button class="filter" onclick="filterProducts('Home',this)">Home</button>
+  </div>
+
+  <div class="products" id="productGrid">
+
+   <article class="product" data-category="Electronics">
+    <div class="product-photo"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone"></div>
+    <button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    <div class="product-info"><h3>Smartphone</h3><div class="price">ETB 12,500</div><div class="product-location">📍 Addis Ababa</div><div class="product-time">Posted recently</div></div>
+   </article>
+
+   <article class="product" data-category="Shoes">
+    <div class="product-photo"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes"></div>
+    <button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    <div class="product-info"><h3>Fashion Shoes</h3><div class="price">ETB 2,000</div><div class="product-location">📍 Hawassa</div><div class="product-time">Posted recently</div></div>
+   </article>
+
+   <article class="product" data-category="Home">
+    <div class="product-photo"><img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Bag"></div>
+    <button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    <div class="product-info"><h3>School Bag</h3><div class="price">ETB 1,200</div><div class="product-location">📍 Adama</div><div class="product-time">Posted recently</div></div>
+   </article>
+
+   <article class="product" data-category="Electronics">
+    <div class="product-photo"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch"></div>
+    <button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+    <div class="product-info"><h3>Smart Watch</h3><div class="price">ETB 3,500</div><div class="product-location">📍 Addis Ababa</div><div class="product-time">Posted recently</div></div>
+   </article>
+
+   <div class="empty" id="emptyMessage">No products found.</div>
   </div>
  </section>
 </main>
 
 <footer>
  <h2>Gebeta 🇪🇹</h2>
- <p>Ethiopia's Digital Marketplace</p>
- <p style="margin-top:12px">© 2026 Gebeta. All rights reserved.</p>
+ <p style="margin-top:8px">Ethiopia's Digital Marketplace</p>
+ <p style="margin-top:12px;font-size:12px">© 2026 Gebeta. All rights reserved.</p>
 </footer>
 
+<nav class="bottom-nav">
+ <button class="nav-item" onclick="showAll()"><span>⌂</span>Home</button>
+ <button class="nav-item" onclick="alert('Saved products will be connected soon')"><span>♡</span>Saved</button>
+ <button class="nav-item sell-nav" onclick="alert('Post Ad will be connected soon')"><span>＋</span>Sell</button>
+ <button class="nav-item" onclick="alert('Messages will be connected soon')"><span>✉</span>Messages</button>
+ <button class="nav-item" onclick="alert('Profile will be connected soon')"><span>♙</span>Profile</button>
+</nav>
+
+<script>
+function filterProducts(category,button){
+ const cards=document.querySelectorAll('.product');
+ let visible=0;
+ cards.forEach(card=>{
+  const match=category==='All'||card.dataset.category===category;
+  card.style.display=match?'block':'none';
+  if(match)visible++;
+ });
+ document.getElementById('emptyMessage').style.display=visible?'none':'block';
+ document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
+ if(button)button.classList.add('active');
+}
+function searchProducts(){
+ const query=document.getElementById('searchInput').value.toLowerCase().trim();
+ const cards=document.querySelectorAll('.product');
+ let visible=0;
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(query);
+  card.style.display=match?'block':'none';
+  if(match)visible++;
+ });
+ document.getElementById('emptyMessage').style.display=visible?'none':'block';
+}
+function showAll(){
+ document.querySelectorAll('.product').forEach(card=>card.style.display='block');
+ document.getElementById('emptyMessage').style.display='none';
+ document.getElementById('searchInput').value='';
+ document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
+ document.querySelector('.filter').classList.add('active');
+}
+</script>
 </body>
 </html>
