@@ -230,7 +230,7 @@ function showAll(){
  document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
  document.querySelector('.filter').classList.add('active');
 }
- function openProduct(name, price, location, image) {
+ function openProduct(name, price, location, image, description = 'No description provided', phone = '') {
   const oldPage = document.getElementById('productDetails');
   if (oldPage) oldPage.remove();
 
