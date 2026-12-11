@@ -271,6 +271,47 @@ function showAll(){
 
   document.body.appendChild(page);
 }
+ document.getElementById('postAdForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const name = form.elements.productName.value.trim();
+  const category = form.elements.category.value;
+  const price = Number(form.elements.price.value);
+  const location = form.elements.location.value.trim();
+
+  const card = document.createElement('div');
+  card.className = 'product';
+  card.dataset.category = category;
+  card.style.cssText = 'background:white;padding:15px;border-radius:10px;cursor:pointer';
+
+  const image = document.createElement('div');
+  image.textContent = '📦';
+  image.style.cssText = 'font-size:55px;text-align:center;padding:25px';
+
+  const title = document.createElement('h3');
+  title.textContent = name;
+
+  const cost = document.createElement('p');
+  cost.textContent = 'ETB ' + price.toLocaleString();
+  cost.style.color = '#087a3e';
+
+  const place = document.createElement('p');
+  place.textContent = '📍 ' + location;
+
+  card.append(image, title, cost, place);
+
+  card.addEventListener('click', function() {
+    alert(name + '\nETB ' + price.toLocaleString() + '\n' + location);
+  });
+
+  document.getElementById('productGrid').prepend(card);
+
+  document.getElementById('postAdMessage').textContent =
+    'Your ad has been added to this page!';
+
+  form.reset();
+});
 </script>
 </body>
 </html>
