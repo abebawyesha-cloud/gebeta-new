@@ -307,7 +307,14 @@ image.style.cssText = 'width:100%;height:180px;object-fit:cover;border-radius:8p
   card.append(image, title, cost, place);
 
   card.addEventListener('click', function() {
-    openProduct(name, 'ETB ' + price.toLocaleString(), location, image.src);
+    openProduct(
+  name,
+  'ETB ' + price.toLocaleString(),
+  location,
+  image.src,
+  description,
+  phone
+);
   });
 
   document.getElementById('productGrid').prepend(card);
