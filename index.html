@@ -132,6 +132,54 @@ footer{background:#123c2d;color:white;text-align:center;padding:28px 15px;margin
    <div class="empty" id="emptyMessage">No products found.</div>
   </div>
  </section>
+ 
+<!-- POST AD SECTION -->
+<section id="postAd" style="background:white;padding:20px;margin-top:25px;border-radius:12px;">
+  <h2 style="margin-bottom:10px;">＋ Post Your Ad</h2>
+  <p style="color:#666;margin-bottom:18px;">Sell your products across Ethiopia.</p>
+
+  <form id="postAdForm">
+    <label>Product Name</label>
+    <input name="productName" type="text" placeholder="Enter product name" required
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Category</label>
+    <select name="category" required
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+      <option value="">Select category</option>
+      <option>Clothing</option>
+      <option>Shoes</option>
+      <option>Electronics</option>
+      <option>Home</option>
+      <option>Digital</option>
+      <option>Services</option>
+    </select>
+
+    <label>Price (ETB)</label>
+    <input name="price" type="number" min="1" placeholder="Enter price" required
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Product Location</label>
+    <input name="location" type="text" placeholder="e.g. Addis Ababa" required
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Product Description</label>
+    <textarea name="description" placeholder="Describe your product"
+      required style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;min-height:100px;"></textarea>
+
+    <label>Phone Number</label>
+    <input name="phone" type="tel" placeholder="Your phone number" required
+      style="width:100%;padding:12px;margin:7px 0 18px;border:1px solid #ddd;border-radius:7px;">
+
+    <button type="submit"
+      style="width:100%;padding:14px;background:#087a3e;color:white;border-radius:7px;font-weight:bold;">
+      Submit Ad
+    </button>
+  </form>
+
+  <p id="postAdMessage" style="margin-top:12px;color:#087a3e;"></p>
+</section>
+
 </main>
 
 <footer>
