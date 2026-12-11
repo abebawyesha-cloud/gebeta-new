@@ -282,7 +282,7 @@ function showAll(){
   const category = form.elements.category.value;
   const price = Number(form.elements.price.value);
   const location = form.elements.location.value.trim();
-
+const photoFile = form.elements.productPhoto.files[0];
   const card = document.createElement('div');
   card.className = 'product';
   card.dataset.category = category;
