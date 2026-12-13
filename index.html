@@ -326,56 +326,123 @@ function showAll(){
 
   document.body.appendChild(page);
 }
- document.getElementById('postAdForm').addEventListener('submit', function(event) {
+ document.getElementById('postAdForm').addEventListener('submit', async function(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
+  const message = document.getElementById('postAdMessage');
+  const submitButton = form.querySelector('button[type="submit"]');
+
   const name = form.elements.productName.value.trim();
   const category = form.elements.category.value;
   const price = Number(form.elements.price.value);
   const location = form.elements.location.value.trim();
- const description = form.elements.description.value.trim();
-const phone = form.elements.phone.value.trim();
-const photoFile = form.elements.productPhoto.files[0];
-  const card = document.createElement('div');
-  card.className = 'product';
-  card.dataset.category = category;
-  card.style.cssText = 'background:white;padding:15px;border-radius:10px;cursor:pointer';
+  const description = form.elements.description.value.trim();
+  const phone = form.elements.phone.value.trim();
+  const photoFile = form.elements.productPhoto.files[0];
 
-  const image = document.createElement('img');
-image.src = URL.createObjectURL(photoFile);
-image.alt = name;
-image.style.cssText = 'width:100%;height:180px;object-fit:cover;border-radius:8px';
+  if (!photoFile) {
+    message.textContent = 'Please select a product photo.';
+    return;
+  }
 
-  const title = document.createElement('h3');
-  title.textContent = name;
+  submitButton.disabled = true;
+  submitButton.textContent = 'Uploading...';
+  message.style.color = '#087a3e';
+  message.textContent = 'Please wait. Saving your product...';
 
-  const cost = document.createElement('p');
-  cost.textContent = 'ETB ' + price.toLocaleString();
-  cost.style.color = '#087a3e';
+  try {
+    const safeFileName = photoFile.name.replace(/[^a-zA-Z0-9.-]/g, '-');
+    const filePath = Date.now() + '-' + safeFileName;
 
-  const place = document.createElement('p');
-  place.textContent = '📍 ' + location;
+    const { error: uploadError } = await supabaseClient
+      .storage
+      .from('product-images')
+      .upload(filePath, photoFile);
 
-  card.append(image, title, cost, place);
+    if (uploadError) throw uploadError;
 
-  card.addEventListener('click', function() {
-    openProduct(
-  name,
-  'ETB ' + price.toLocaleString(),
-  location,
-  image.src,
-  description,
-  phone
-);
-  });
+    const { data: urlData } = supabaseClient
+      .storage
+      .from('product-images')
+      .getPublicUrl(filePath);
 
-  document.getElementById('productGrid').prepend(card);
+    const imageUrl = urlData.publicUrl;
 
-  document.getElementById('postAdMessage').textContent =
-    'Your ad has been added to this page!';
+    const { data: savedProduct, error: insertError } = await supabaseClient
+      .from('products')
+      .insert({
+        name,
+        category,
+        price,
+        location,
+        description,
+        phone,
+        image_url: imageUrl
+      })
+      .select()
+      .single();
 
-  form.reset();
+    if (insertError) throw insertError;
+
+    const card = document.createElement('article');
+    card.className = 'product';
+    card.dataset.category = savedProduct.category;
+
+    const photo = document.createElement('div');
+    photo.className = 'product-photo';
+
+    const image = document.createElement('img');
+    image.src = savedProduct.image_url;
+    image.alt = savedProduct.name;
+    photo.appendChild(image);
+
+    const info = document.createElement('div');
+    info.className = 'product-info';
+
+    const title = document.createElement('h3');
+    title.textContent = savedProduct.name;
+
+    const cost = document.createElement('div');
+    cost.className = 'price';
+    cost.textContent = 'ETB ' + Number(savedProduct.price).toLocaleString();
+
+    const place = document.createElement('div');
+    place.className = 'product-location';
+    place.textContent = '📍 ' + (savedProduct.location || '');
+
+    const time = document.createElement('div');
+    time.className = 'product-time';
+    time.textContent = 'Posted recently';
+
+    info.append(title, cost, place, time);
+    card.append(photo, info);
+
+    card.addEventListener('click', function() {
+      openProduct(
+        savedProduct.name,
+        'ETB ' + Number(savedProduct.price).toLocaleString(),
+        savedProduct.location,
+        savedProduct.image_url,
+        savedProduct.description,
+        savedProduct.phone
+      );
+    });
+
+    document.getElementById('productGrid').prepend(card);
+
+    message.textContent = 'Success! Your product has been saved.';
+    form.reset();
+
+  } catch (error) {
+    console.error('Product saving error:', error);
+    message.style.color = 'red';
+    message.textContent = 'Could not save your product: ' + error.message;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Submit Ad';
+  }
 });
  loadProductsFromDatabase();
 </script>
