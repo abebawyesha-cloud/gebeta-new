@@ -238,6 +238,48 @@ function showAll(){
  document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
  document.querySelector('.filter').classList.add('active');
 }
+ async function loadProductsFromDatabase() {
+  const { data, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Products loading error:', error);
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement('article');
+    card.className = 'product';
+    card.dataset.category = product.category;
+
+    card.innerHTML = `
+      <div class="product-photo">
+        <img src="${product.image_url}" alt="${product.name}">
+      </div>
+      <div class="product-info">
+        <h3>${product.name}</h3>
+        <div class="price">ETB ${Number(product.price).toLocaleString()}</div>
+        <div class="product-location">📍 ${product.location || ''}</div>
+        <div class="product-time">Posted recently</div>
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      openProduct(
+        product.name,
+        'ETB ' + Number(product.price).toLocaleString(),
+        product.location,
+        product.image_url,
+        product.description,
+        product.phone
+      );
+    });
+
+    document.getElementById('productGrid').prepend(card);
+  });
+}
  function openProduct(name, price, location, image, description = 'No description provided', phone = '') {
   const oldPage = document.getElementById('productDetails');
   if (oldPage) oldPage.remove();
