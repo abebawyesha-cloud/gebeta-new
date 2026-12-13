@@ -515,5 +515,29 @@ function showAll(){
 });
  loadProductsFromDatabase();
 </script>
+ <!-- Login and Register Popup -->
+<div class="auth-overlay" id="authPopup">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuthPopup()">×</button>
+
+    <h2 id="authTitle">Login to Gebeta</h2>
+
+    <form id="authForm">
+      <input type="email" id="authEmail" placeholder="Email address" required>
+      <input type="password" id="authPassword" placeholder="Password" required minlength="6">
+
+      <button type="submit" class="auth-submit" id="authSubmit">
+        Login
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      <span id="authSwitchText">Don't have an account?</span>
+      <button type="button" onclick="switchAuthMode()" id="authSwitchButton">Register</button>
+    </p>
+
+    <p id="authMessage"></p>
+  </div>
+</div>
 </body>
 </html>
