@@ -55,6 +55,75 @@ footer{background:#123c2d;color:white;text-align:center;padding:28px 15px;margin
  .product-photo{height:190px}
  .page{padding:25px}
 }
+ /* Login and Register Popup */
+.auth-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-box {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 14px;
+  position: relative;
+}
+
+.auth-box h2 {
+  text-align: center;
+  color: #064e3b;
+  margin-bottom: 20px;
+}
+
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.auth-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  background: #064e3b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #064e3b;
+  font-weight: bold;
+  cursor: pointer;
+}
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
