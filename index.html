@@ -513,6 +513,34 @@ function showAll(){
     submitButton.textContent = 'Submit Ad';
   }
 });
+ let authMode = 'login';
+
+function openAuthPopup() {
+  document.getElementById('authPopup').style.display = 'flex';
+  document.getElementById('authMessage').textContent = '';
+}
+
+function closeAuthPopup() {
+  document.getElementById('authPopup').style.display = 'none';
+}
+
+function switchAuthMode() {
+  authMode = authMode === 'login' ? 'register' : 'login';
+
+  document.getElementById('authTitle').textContent =
+    authMode === 'login' ? 'Login to Gebeta' : 'Create Account';
+
+  document.getElementById('authSubmit').textContent =
+    authMode === 'login' ? 'Login' : 'Register';
+
+  document.getElementById('authSwitchText').textContent =
+    authMode === 'login' ? "Don't have an account?" : 'Already have an account?';
+
+  document.getElementById('authSwitchButton').textContent =
+    authMode === 'login' ? 'Register' : 'Login';
+
+  document.getElementById('authMessage').textContent = '';
+}
  loadProductsFromDatabase();
 </script>
  <!-- Login and Register Popup -->
