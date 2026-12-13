@@ -201,6 +201,13 @@ footer{background:#123c2d;color:white;text-align:center;padding:28px 15px;margin
 </nav>
 
 <script>
+ const SUPABASE_URL = 'https://drnykkeziloadallihmj.supabase.co';
+const SUPABASE_KEY = 'እዚህ_PUBLISHABLE_KEY_አስገባ';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
