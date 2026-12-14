@@ -124,6 +124,16 @@ footer{background:#123c2d;color:white;text-align:center;padding:28px 15px;margin
   font-weight: bold;
   cursor: pointer;
 }
+ .promote-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #ffd54f;
+  color: #222;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 13px;
+}
 </style>
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -356,6 +366,9 @@ function showAll(){
         <div class="price">ETB ${Number(product.price).toLocaleString()}</div>
         <div class="product-location">📍 ${product.location || ''}</div>
         <div class="product-time">Posted recently</div>
+                <button class="promote-btn" onclick="event.stopPropagation(); promoteProduct('${product.id}')">
+          🚀 Promote this Product
+        </button>
       </div>
     `;
 
