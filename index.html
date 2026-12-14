@@ -577,7 +577,35 @@ function showAll(){
   }
 });
  let authMode = 'login';
+async function checkAdminAccess() {
+  const { data: userData } = await supabaseClient.auth.getUser();
 
+  const dashboard = document.getElementById('adminDashboard');
+
+  if (!userData.user) {
+    dashboard.style.display = 'none';
+    return;
+  }
+
+  const { data: roleData, error } = await supabaseClient
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', userData.user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Admin role check error:', error);
+    dashboard.style.display = 'none';
+    return;
+  }
+
+  if (roleData && roleData.role === 'admin') {
+    dashboard.style.display = 'block';
+    loadPromotionRequests();
+  } else {
+    dashboard.style.display = 'none';
+  }
+}
 function openAuthPopup() {
   document.getElementById('authPopup').style.display = 'flex';
   document.getElementById('authMessage').textContent = '';
