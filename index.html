@@ -369,50 +369,68 @@ function showAll(){
     '\n\nNo real payment has been made.'
   );
 }
- async function loadProductsFromDatabase() {
-  const { data, error } = await supabaseClient
+ async function promoteProduct(productId) {
+  const { data: product, error: productError } = await supabaseClient
     .from('products')
-    .select('*')
-    .order('created_at', { ascending: false });
+    .select('id, name')
+    .eq('id', productId)
+    .single();
 
-  if (error) {
-    console.error('Products loading error:', error);
+  if (productError || !product) {
+    alert('Could not find this product.');
     return;
   }
 
-  data.forEach(product => {
-    const card = document.createElement('article');
-    card.className = 'product';
-    card.dataset.category = product.category;
+  const duration = prompt(
+    'Choose promotion duration:\n1 = 3 days\n2 = 7 days\n3 = 14 days'
+  );
 
-    card.innerHTML = `
-      <div class="product-photo">
-        <img src="${product.image_url}" alt="${product.name}">
-      </div>
-      <div class="product-info">
-        <h3>${product.name}</h3>
-        <div class="price">ETB ${Number(product.price).toLocaleString()}</div>
-        <div class="product-location">📍 ${product.location || ''}</div>
-        <div class="product-time">Posted recently</div>
-                <button class="promote-btn" onclick="event.stopPropagation(); promoteProduct('${product.id}')">
-          🚀 Promote this Product
-        </button>
-      </div>
-    `;
+  if (!duration) return;
 
-    card.addEventListener('click', () => {
-      openProduct(
-        product.name,
-        'ETB ' + Number(product.price).toLocaleString(),
-        product.location,
-        product.image_url,
-        product.description,
-        product.phone
-      );
+  const plans = {
+    '1': { days: 3, price: 150 },
+    '2': { days: 7, price: 300 },
+    '3': { days: 14, price: 500 }
+  };
+
+  const selectedPlan = plans[duration];
+
+  if (!selectedPlan) {
+    alert('Invalid selection. Please try again.');
+    return;
+  }
+
+  const { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData.user) {
+    alert('Please login before promoting a product.');
+    openAuthPopup();
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('promotion_requests')
+    .insert({
+      product_id: String(product.id),
+      product_name: product.name,
+      user_id: userData.user.id,
+      duration_days: selectedPlan.days,
+      price_etb: selectedPlan.price
     });
 
-    document.getElementById('productGrid').prepend(card);
-  });
+  if (error) {
+    alert('Promotion request failed: ' + error.message);
+    return;
+  }
+
+  alert(
+    'Promotion request submitted!\n\n' +
+    'Product: ' + product.name + '\n' +
+    'Duration: ' + selectedPlan.days + ' days\n' +
+    'Price: ETB ' + selectedPlan.price +
+    '\n\nPending admin approval. No payment made.'
+  );
 }
  function openProduct(name, price, location, image, description = 'No description provided', phone = '') {
   const oldPage = document.getElementById('productDetails');
