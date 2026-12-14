@@ -638,7 +638,7 @@ function switchAuthMode() {
   const { data: products, error } = await supabaseClient
     .from('products')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('id', { ascending: false });
 
   if (error) {
     console.error('Products loading error:', error);
