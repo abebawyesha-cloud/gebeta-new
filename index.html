@@ -631,9 +631,79 @@ function switchAuthMode() {
     message.textContent = error.message;
   } finally {
     button.disabled = false;
-    button.textContent = authMode === 'login' ? 'Login' : 'Register';
+    button.textContent = authMode === 'login' 'Login' : 'Register';
   }
 });
+ async function loadProductsFromDatabase() {
+  const { data: products, error } = await supabaseClient
+    .from('products')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Products loading error:', error);
+    return;
+  }
+
+  const grid = document.getElementById('productGrid');
+
+  products.forEach(product => {
+    const card = document.createElement('article');
+    card.className = 'product';
+    card.dataset.category = product.category;
+
+    const photo = document.createElement('div');
+    photo.className = 'product-photo';
+
+    const image = document.createElement('img');
+    image.src = product.image_url;
+    image.alt = product.name;
+    photo.appendChild(image);
+
+    const info = document.createElement('div');
+    info.className = 'product-info';
+
+    const title = document.createElement('h3');
+    title.textContent = product.name;
+
+    const price = document.createElement('div');
+    price.className = 'price';
+    price.textContent = 'ETB ' + Number(product.price).toLocaleString();
+
+    const location = document.createElement('div');
+    location.className = 'product-location';
+    location.textContent = '📍 ' + (product.location || '');
+
+    const time = document.createElement('div');
+    time.className = 'product-time';
+    time.textContent = 'Posted recently';
+
+    const promote = document.createElement('button');
+    promote.className = 'promote-btn';
+    promote.textContent = '🚀 Promote this Product';
+
+    promote.onclick = function(event) {
+      event.stopPropagation();
+      promoteProduct(product.id);
+    };
+
+    info.append(title, price, location, time, promote);
+    card.append(photo, info);
+
+    card.onclick = function() {
+      openProduct(
+        product.name,
+        'ETB ' + Number(product.price).toLocaleString(),
+        product.location,
+        product.image_url,
+        product.description,
+        product.phone
+      );
+    };
+
+    grid.prepend(card);
+  });
+}
   loadProductsFromDatabase();
 </script>
 </body>
