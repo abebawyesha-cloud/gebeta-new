@@ -631,7 +631,7 @@ function switchAuthMode() {
     message.textContent = error.message;
   } finally {
     button.disabled = false;
-    button.textContent = authMode === 'login' 'Login' : 'Register';
+   button.textContent = authMode === 'login' ? 'Login' : 'Register'; 
   }
 });
  async function loadProductsFromDatabase() {
