@@ -341,6 +341,34 @@ function showAll(){
  document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
  document.querySelector('.filter').classList.add('active');
 }
+ function promoteProduct(productId) {
+  const duration = prompt(
+    'Choose promotion duration:\n1 = 3 days\n2 = 7 days\n3 = 14 days'
+  );
+
+  if (!duration) return;
+
+  const plans = {
+    '1': { days: 3, price: 150 },
+    '2': { days: 7, price: 300 },
+    '3': { days: 14, price: 500 }
+  };
+
+  const selectedPlan = plans[duration];
+
+  if (!selectedPlan) {
+    alert('Invalid selection. Please try again.');
+    return;
+  }
+
+  alert(
+    'TEST MODE ONLY\n\n' +
+    'Product ID: ' + productId + '\n' +
+    'Duration: ' + selectedPlan.days + ' days\n' +
+    'Price: ETB ' + selectedPlan.price +
+    '\n\nNo real payment has been made.'
+  );
+}
  async function loadProductsFromDatabase() {
   const { data, error } = await supabaseClient
     .from('products')
