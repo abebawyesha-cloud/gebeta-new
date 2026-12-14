@@ -661,9 +661,30 @@ async function checkAdminAccess() {
 }
 
 async function updatePromotionStatus(requestId, status) {
+  let updateData = { status };
+
+  if (status === 'approved') {
+    const { data: request, error: requestError } = await supabaseClient
+      .from('promotion_requests')
+      .select('duration_days')
+      .eq('id', requestId)
+      .single();
+
+    if (requestError) {
+      alert('Could not get promotion duration: ' + requestError.message);
+      return;
+    }
+
+    updateData.ends_at = new Date(
+      Date.now() + Number(request.duration_days) * 24 * 60 * 60 * 1000
+    ).toISOString();
+  } else {
+    updateData.ends_at = null;
+  }
+
   const { error } = await supabaseClient
     .from('promotion_requests')
-    .update({ status })
+    .update(updateData)
     .eq('id', requestId);
 
   if (error) {
