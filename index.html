@@ -807,7 +807,16 @@ function switchAuthMode() {
     grid.prepend(card);
   });
 }
-  loadProductsFromDatabase();
+ loadProductsFromDatabase();
+checkAdminAccess();
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    Promise.resolve().then(checkAdminAccess);
+  } else {
+    document.getElementById('adminDashboard').style.display = 'none';
+  }
+});
 </script>
 </body>
 </html>
