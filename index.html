@@ -895,7 +895,63 @@ async function loadSellerPackageRequests() {
     container.appendChild(item);
   });
 }
+async function loadBusinessAdRequests() {
+  const container = document.getElementById('businessAdRequests');
+  container.textContent = 'Loading advertising requests...';
 
+  const { data: requests, error } = await supabaseClient
+    .from('business_ad_requests')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = 'Could not load requests: ' + error.message;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  if (!requests || requests.length === 0) {
+    container.textContent = 'No advertising requests yet.';
+    return;
+  }
+
+  requests.forEach(request => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'border:1px solid #ddd;padding:14px;margin-top:12px;border-radius:8px;';
+
+    const details = document.createElement('p');
+    details.textContent =
+      request.business_name + ' | ' +
+      request.contact_person + ' | ' +
+      request.phone + ' | ' +
+      request.ad_type + ' | Status: ' + request.status +
+      ' | ' + request.description;
+
+    item.appendChild(details);
+
+    if (request.status === 'pending') {
+      ['approved', 'rejected'].forEach(status => {
+        const button = document.createElement('button');
+        button.textContent =
+          status === 'approved' ? '✅ Approve' : '❌ Reject';
+
+        button.style.cssText =
+          'padding:9px;margin:10px 6px 0 0;border-radius:6px;background:' +
+          (status === 'approved' ? '#087a3e' : '#c62828') +
+          ';color:white;';
+
+        button.onclick = () =>
+          updateBusinessAdStatus(request.id, status);
+
+        item.appendChild(button);
+      });
+    }
+
+    container.appendChild(item);
+  });
+}
 async function updateSellerPackageStatus(requestId, status) {
   const updateData = { status };
 
