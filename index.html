@@ -1354,6 +1354,40 @@ async function logoutSeller() {
 function closeSellerProfile() {
   document.getElementById('sellerProfile').style.display = 'none';
 }
+document.getElementById('businessAdForm').addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    alert('Please login first.');
+    return;
+  }
+
+  const form = event.target;
+  const formData = new FormData(form);
+
+  const { error } = await supabaseClient
+    .from('business_ad_requests')
+    .insert({
+      user_id: user.id,
+      business_name: formData.get('businessName'),
+      contact_person: formData.get('contactPerson'),
+      phone: formData.get('businessPhone'),
+      ad_type: formData.get('adType'),
+      description: formData.get('adDescription')
+    });
+
+  const message = document.getElementById('businessAdMessage');
+
+  if (error) {
+    message.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Your free advertising request was submitted successfully!';
+  form.reset();
+}); 
  loadProductsFromDatabase();
 checkAdminAccess();
 
