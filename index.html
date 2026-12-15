@@ -700,6 +700,7 @@ async function checkAdminAccess() {
   if (roleData && roleData.role === 'admin') {
     dashboard.style.display = 'block';
     loadPromotionRequests();
+     loadSellerPackageRequests();      
   } else {
     dashboard.style.display = 'none';
   }
