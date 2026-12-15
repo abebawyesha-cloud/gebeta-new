@@ -1419,7 +1419,42 @@ async function loadMySellerPackages(userId) {
     container.appendChild(item);
   });
 }
+async function loadMyBusinessAdRequests(userId) {
+  const container = document.getElementById('myBusinessAdRequests');
+  container.textContent = 'Loading advertising requests...';
 
+  const { data: requests, error } = await supabaseClient
+    .from('business_ad_requests')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = 'Could not load requests: ' + error.message;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  if (!requests || requests.length === 0) {
+    container.textContent = 'You have no advertising requests yet.';
+    return;
+  }
+
+  requests.forEach(request => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'border:1px solid #ddd;padding:12px;margin-top:10px;border-radius:8px;';
+
+    const details = document.createElement('p');
+    details.textContent =
+      request.business_name + ' | ' + request.ad_type +
+      ' | Status: ' + request.status;
+
+    item.appendChild(details);
+    container.appendChild(item);
+  });
+}
 async function logoutSeller() {
   const { error } = await supabaseClient.auth.signOut();
 
