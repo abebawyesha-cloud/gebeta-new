@@ -1070,7 +1070,7 @@ async function openSellerProfile() {
   }
 
   document.getElementById('sellerProfile').style.display = 'block';
-
+loadMySellerPackages(user.id);
   const requestsContainer = document.getElementById('myPromotionRequests');
   requestsContainer.textContent = 'Loading...';
 
@@ -1247,6 +1247,57 @@ window.location.reload();
     requestsContainer.appendChild(item);
   });
 }
+ 
+async function loadMySellerPackages(userId) {
+  const container = document.getElementById('mySellerPackages');
+  container.textContent = 'Loading packages...';
+
+  const { data: packages, error } = await supabaseClient
+    .from('seller_package_requests')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = 'Could not load packages: ' + error.message;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  if (!packages || packages.length === 0) {
+    container.textContent = 'You have not requested a package yet.';
+    return;
+  }
+
+  packages.forEach(pkg => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'border:1px solid #ddd;padding:12px;margin-top:10px;border-radius:8px;';
+
+    const details = document.createElement('p');
+    details.textContent =
+      pkg.package_name + ' | FREE | ' + pkg.duration_days +
+      ' days | Status: ' + pkg.status;
+
+    item.appendChild(details);
+
+    if (pkg.status === 'approved' && pkg.ends_at) {
+      const remaining = new Date(pkg.ends_at) - new Date();
+      const time = document.createElement('p');
+
+      time.textContent = remaining > 0
+        ? 'Time remaining: ' +
+          Math.ceil(remaining / 86400000) + ' days'
+        : 'Package ended';
+
+      item.appendChild(time);
+    }
+
+    container.appendChild(item);
+  });
+}
+
 async function logoutSeller() {
   const { error } = await supabaseClient.auth.signOut();
 
