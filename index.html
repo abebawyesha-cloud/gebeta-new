@@ -506,6 +506,13 @@ function showAll(){
 
     const imageUrl = urlData.publicUrl;
 
+   const { data: { user }, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+      throw new Error('Please login before posting a product.');
+    }
+
     const { data: savedProduct, error: insertError } = await supabaseClient
       .from('products')
       .insert({
@@ -515,10 +522,11 @@ function showAll(){
         location,
         description,
         phone,
-        image_url: imageUrl
+        image_url: imageUrl,
+        user_id: user.id
       })
       .select()
-      .single();
+      .single(); 
 
     if (insertError) throw insertError;
 
