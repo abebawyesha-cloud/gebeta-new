@@ -267,6 +267,43 @@ Logout
   <p id="postAdMessage" style="margin-top:12px;color:#087a3e;"></p>
 </section>
 
+<section id="sellerPackages" style="background:white;padding:20px;margin:25px 15px;border-radius:12px;">
+  <h2>🏪 Seller Packages</h2>
+  <p style="color:#666;margin:10px 0 18px;">Choose a free package to promote your business on Gebeta.</p>
+
+  <div style="border:1px solid #ddd;padding:15px;border-radius:10px;margin-bottom:12px;">
+    <h3>🥉 Basic Package</h3>
+    <h2 style="color:#087a3e;">FREE</h2>
+    <p>30 days · Basic business visibility</p>
+    <button type="button" onclick="requestSellerPackage('Basic',30)"
+      style="margin-top:12px;padding:11px;background:#087a3e;color:white;border:0;border-radius:7px;width:100%;">
+      Choose Basic
+    </button>
+  </div>
+
+  <div style="border:1px solid #ddd;padding:15px;border-radius:10px;margin-bottom:12px;">
+    <h3>🥈 Pro Package</h3>
+    <h2 style="color:#087a3e;">FREE</h2>
+    <p>30 days · Enhanced business visibility</p>
+    <button type="button" onclick="requestSellerPackage('Pro',30)"
+      style="margin-top:12px;padding:11px;background:#087a3e;color:white;border:0;border-radius:7px;width:100%;">
+      Choose Pro
+    </button>
+  </div>
+
+  <div style="border:1px solid #ddd;padding:15px;border-radius:10px;">
+    <h3>🥇 VIP Package</h3>
+    <h2 style="color:#087a3e;">FREE</h2>
+    <p>30 days · Priority business visibility</p>
+    <button type="button" onclick="requestSellerPackage('VIP',30)"
+      style="margin-top:12px;padding:11px;background:#087a3e;color:white;border:0;border-radius:7px;width:100%;">
+      Choose VIP
+    </button>
+  </div>
+
+  <p id="packageMessage" style="margin-top:15px;color:#087a3e;"></p>
+</section>
+
 </main>
  <section id="sellerProfile" style="display:none;padding:20px;background:white;margin:15px;border-radius:10px;">
   <h2>👤 My Seller Profile</h2>
