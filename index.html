@@ -869,7 +869,64 @@ async function loadProductsFromDatabase() {
     grid.insertBefore(card, grid.firstChild);
   });
 }
+async function openSellerProfile() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
 
+  if (!user) {
+    openAuthPopup();
+    return;
+  }
+
+  document.getElementById('sellerProfile').style.display = 'block';
+  document.getElementById('myPromotionRequests').textContent = 'Loading...';
+
+  const { data: requests, error } = await supabaseClient
+    .from('promotion_requests')
+    .select('*')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false });
+
+  const container = document.getElementById('myPromotionRequests');
+  container.innerHTML = '';
+
+  if (error) {
+    container.textContent = 'Could not load requests: ' + error.message;
+    return;
+  }
+
+  if (!requests || requests.length === 0) {
+    container.textContent = 'You have no promotion requests yet.';
+    return;
+  }
+
+  requests.forEach(request => {
+    const item = document.createElement('div');
+    item.style.cssText = 'border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:8px;';
+
+    const details = document.createElement('p');
+    details.textContent =
+      request.product_name + ' | ' +
+      request.duration_days + ' days | ETB ' +
+      request.price_etb + ' | Status: ' + request.status;
+
+    item.appendChild(details);
+
+    if (request.status === 'approved' && request.ends_at) {
+      const remaining = new Date(request.ends_at) - new Date();
+      const time = document.createElement('p');
+      time.textContent = remaining > 0
+        ? 'Time remaining: ' + Math.ceil(remaining / (1000 * 60 * 60 * 24)) + ' days'
+        : 'Promotion ended';
+      item.appendChild(time);
+    }
+
+    container.appendChild(item);
+  });
+}
+
+function closeSellerProfile() {
+  document.getElementById('sellerProfile').style.display = 'none';
+}
  loadProductsFromDatabase();
 checkAdminAccess();
 
