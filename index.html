@@ -1068,7 +1068,18 @@ window.location.reload();
     requestsContainer.appendChild(item);
   });
 }
+async function logoutSeller() {
+  const { error } = await supabaseClient.auth.signOut();
 
+  if (error) {
+    alert('Logout failed: ' + error.message);
+    return;
+  }
+
+  document.getElementById('sellerProfile').style.display = 'none';
+  alert('You have logged out successfully.');
+  window.location.reload();
+}
 function closeSellerProfile() {
   document.getElementById('sellerProfile').style.display = 'none';
 }
