@@ -793,6 +793,100 @@ async function updatePromotionStatus(requestId, status) {
   alert('Promotion request ' + status + '!');
   loadPromotionRequests();
 }
+ 
+async function loadSellerPackageRequests() {
+  const container = document.getElementById('sellerPackageRequests');
+  container.textContent = 'Loading package requests...';
+
+  const { data: requests, error } = await supabaseClient
+    .from('seller_package_requests')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.textContent = 'Could not load requests: ' + error.message;
+    return;
+  }
+
+  container.innerHTML = '';
+
+  if (!requests || requests.length === 0) {
+    container.textContent = 'No seller package requests yet.';
+    return;
+  }
+
+  requests.forEach(request => {
+    const item = document.createElement('div');
+    item.style.cssText =
+      'border:1px solid #ddd;padding:14px;margin-top:12px;border-radius:8px;';
+
+    const details = document.createElement('p');
+    details.textContent =
+      request.package_name + ' Package | ' +
+      request.duration_days + ' days | FREE | Status: ' +
+      request.status;
+
+    item.appendChild(details);
+
+    if (request.status === 'pending') {
+      ['approved', 'rejected'].forEach(status => {
+        const button = document.createElement('button');
+        button.textContent =
+          status === 'approved' ? '✅ Approve' : '❌ Reject';
+
+        button.style.cssText =
+          'padding:9px;margin:10px 6px 0 0;border-radius:6px;background:' +
+          (status === 'approved' ? '#087a3e' : '#c62828') +
+          ';color:white;';
+
+        button.onclick = () =>
+          updateSellerPackageStatus(request.id, status);
+
+        item.appendChild(button);
+      });
+    }
+
+    container.appendChild(item);
+  });
+}
+
+async function updateSellerPackageStatus(requestId, status) {
+  const updateData = { status };
+
+  if (status === 'approved') {
+    const { data: request, error } = await supabaseClient
+      .from('seller_package_requests')
+      .select('duration_days')
+      .eq('id', requestId)
+      .single();
+
+    if (error) {
+      alert('Could not get package duration: ' + error.message);
+      return;
+    }
+
+    updateData.approved_at = new Date().toISOString();
+    updateData.ends_at = new Date(
+      Date.now() + Number(request.duration_days) * 86400000
+    ).toISOString();
+  } else {
+    updateData.ends_at = null;
+  }
+
+  const { error } = await supabaseClient
+    .from('seller_package_requests')
+    .update(updateData)
+    .eq('id', requestId);
+
+  if (error) {
+    alert('Update failed: ' + error.message);
+    return;
+  }
+
+  alert('Seller package request ' + status + '!');
+  loadSellerPackageRequests();
+}
+
 function openAuthPopup() {
   document.getElementById('authPopup').style.display = 'flex';
   document.getElementById('authMessage').textContent = '';
