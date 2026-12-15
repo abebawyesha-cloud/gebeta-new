@@ -877,6 +877,7 @@ async function loadProductsFromDatabase() {
     grid.insertBefore(card, grid.firstChild);
   });
 }
+
 async function openSellerProfile() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
@@ -886,30 +887,92 @@ async function openSellerProfile() {
   }
 
   document.getElementById('sellerProfile').style.display = 'block';
-  document.getElementById('myPromotionRequests').textContent = 'Loading...';
 
+  const requestsContainer = document.getElementById('myPromotionRequests');
+  requestsContainer.textContent = 'Loading...';
+
+  // MY PRODUCTS
+  let productsContainer = document.getElementById('myProducts');
+
+  if (!productsContainer) {
+    productsContainer = document.createElement('div');
+    productsContainer.id = 'myProducts';
+    requestsContainer.parentNode.insertBefore(
+      productsContainer,
+      requestsContainer
+    );
+  }
+
+  productsContainer.innerHTML = '<h3>📦 My Products</h3><p>Loading...</p>';
+
+  const { data: products, error: productsError } = await supabaseClient
+    .from('products')
+    .select('*')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false });
+
+  productsContainer.innerHTML = '<h3>📦 My Products</h3>';
+
+  if (productsError) {
+    productsContainer.textContent =
+      'Could not load products: ' + productsError.message;
+  } else if (!products || products.length === 0) {
+    productsContainer.textContent = 'You have no products yet.';
+  } else {
+    products.forEach(product => {
+      const item = document.createElement('div');
+      item.style.cssText =
+        'border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:8px;';
+
+      const name = document.createElement('h4');
+      name.textContent = product.name;
+
+      const details = document.createElement('p');
+      details.textContent =
+        'ETB ' + Number(product.price).toLocaleString() +
+        ' | ' + product.category +
+        ' | ' + (product.location || '');
+
+      item.append(name, details);
+
+      if (product.image_url) {
+        const image = document.createElement('img');
+        image.src = product.image_url;
+        image.alt = product.name;
+        image.style.cssText =
+          'width:100px;height:100px;object-fit:cover;margin-top:8px;';
+        item.appendChild(image);
+      }
+
+      productsContainer.appendChild(item);
+    });
+  }
+
+  // MY PROMOTION REQUESTS
   const { data: requests, error } = await supabaseClient
     .from('promotion_requests')
     .select('*')
     .eq('user_id', user.id)
     .order('created_at', { ascending: false });
 
-  const container = document.getElementById('myPromotionRequests');
-  container.innerHTML = '';
+  requestsContainer.innerHTML = '<h3>🚀 My Promotion Requests</h3>';
 
   if (error) {
-    container.textContent = 'Could not load requests: ' + error.message;
+    requestsContainer.textContent =
+      'Could not load requests: ' + error.message;
     return;
   }
 
   if (!requests || requests.length === 0) {
-    container.textContent = 'You have no promotion requests yet.';
+    requestsContainer.textContent =
+      'You have no promotion requests yet.';
     return;
   }
 
   requests.forEach(request => {
     const item = document.createElement('div');
-    item.style.cssText = 'border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:8px;';
+    item.style.cssText =
+      'border:1px solid #ddd;padding:12px;margin-top:12px;border-radius:8px;';
 
     const details = document.createElement('p');
     details.textContent =
@@ -921,14 +984,17 @@ async function openSellerProfile() {
 
     if (request.status === 'approved' && request.ends_at) {
       const remaining = new Date(request.ends_at) - new Date();
+
       const time = document.createElement('p');
       time.textContent = remaining > 0
-        ? 'Time remaining: ' + Math.ceil(remaining / (1000 * 60 * 60 * 24)) + ' days'
+        ? 'Time remaining: ' +
+          Math.ceil(remaining / (1000 * 60 * 60 * 24)) + ' days'
         : 'Promotion ended';
+
       item.appendChild(time);
     }
 
-    container.appendChild(item);
+    requestsContainer.appendChild(item);
   });
 }
 
