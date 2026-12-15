@@ -304,6 +304,47 @@ Logout
   <p id="packageMessage" style="margin-top:15px;color:#087a3e;"></p>
 </section>
 
+<section id="businessAdvertising" style="background:white;padding:20px;margin:25px 15px;border-radius:12px;">
+  <h2>📢 Business Advertising</h2>
+  <p style="color:#666;margin:10px 0 18px;">
+    Advertise your company and reach customers across Ethiopia.
+  </p>
+
+  <form id="businessAdForm">
+    <label>Company / Business Name</label>
+    <input name="businessName" required placeholder="Enter business name"
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Contact Person</label>
+    <input name="contactPerson" required placeholder="Your full name"
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Phone Number</label>
+    <input name="businessPhone" type="tel" required placeholder="Phone number"
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+
+    <label>Advertising Type</label>
+    <select name="adType" required
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;">
+      <option value="">Choose advertising type</option>
+      <option>Homepage Banner</option>
+      <option>Featured Business</option>
+      <option>Category Advertisement</option>
+    </select>
+
+    <label>Advertising Description</label>
+    <textarea name="adDescription" required placeholder="Describe your business advertisement"
+      style="width:100%;padding:12px;margin:7px 0 15px;border:1px solid #ddd;border-radius:7px;min-height:90px;"></textarea>
+
+    <button type="submit"
+      style="width:100%;padding:14px;background:#087a3e;color:white;border:0;border-radius:7px;font-weight:bold;">
+      Submit Free Advertising Request
+    </button>
+  </form>
+
+  <p id="businessAdMessage" style="margin-top:12px;color:#087a3e;"></p>
+</section>
+
 </main>
  <section id="sellerProfile" style="display:none;padding:20px;background:white;margin:15px;border-radius:10px;">
   <h2>👤 My Seller Profile</h2>
