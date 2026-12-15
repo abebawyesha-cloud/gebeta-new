@@ -368,6 +368,42 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+ 
+async function requestSellerPackage(packageName, durationDays) {
+  const message = document.getElementById('packageMessage');
+
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    message.style.color = 'red';
+    message.textContent = 'Please login first to choose a package.';
+    return;
+  }
+
+  message.style.color = '#087a3e';
+  message.textContent = 'Sending your package request...';
+
+  const { error } = await supabaseClient
+    .from('seller_package_requests')
+    .insert({
+      user_id: user.id,
+      package_name: packageName,
+      duration_days: durationDays,
+      price_etb: 0
+    });
+
+  if (error) {
+    message.style.color = 'red';
+    message.textContent = 'Request failed: ' + error.message;
+    return;
+  }
+
+  message.style.color = '#087a3e';
+  message.textContent =
+    packageName + ' package request sent successfully. Waiting for admin approval.';
+}
+
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
