@@ -322,6 +322,10 @@ Logout
     Loading requests...
   </div>
 </section>
+ 
+<h3 style="margin-top:25px;">🏪 Seller Package Requests</h3>
+<div id="sellerPackageRequests">Loading package requests...</div>
+
 <footer>
  <h2>Gebeta 🇪🇹</h2>
  <p style="margin-top:8px">Ethiopia's Digital Marketplace</p>
@@ -833,7 +837,7 @@ function switchAuthMode() {
       const result = await supabaseClient.auth.signUp({ email, password });
       if (result.error) throw result.error;
 
-      message.textContent = result.data.session
+      message.textContent = result.data.sessionቨ
         ? 'Account created. You are now logged in.'
         : 'Account created. Please check your email to confirm your account.';
 
