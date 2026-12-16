@@ -475,6 +475,20 @@ async function requestSellerPackage(packageName, durationDays) {
     packageName + ' package request sent successfully. Waiting for admin approval.';
 }
 let approvedBusinessAds = [];
+ async function loadApprovedBusinessAds() {
+  const { data, error } = await supabaseClient
+    .from('business_ad_requests')
+    .select('id, business_name, ad_type, description, phone, image_url, category, ends_at')
+    .eq('status', 'approved')
+    .gt('ends_at', new Date().toISOString());
+
+  if (error) {
+    console.error('Business ads loading error:', error);
+    return;
+  }
+
+  approvedBusinessAds = data || [];
+}
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
