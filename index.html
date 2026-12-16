@@ -489,6 +489,54 @@ let approvedBusinessAds = [];
 
   approvedBusinessAds = data || [];
 }
+ function renderApprovedBusinessAds() {
+  const banner = document.getElementById('homepageBannerAds');
+  const featured = document.getElementById('featuredBusinessAds');
+  const categoryBox = document.getElementById('categoryAdvertisement');
+
+  banner.innerHTML = '';
+  featured.innerHTML = '';
+  categoryBox.innerHTML = '';
+
+  function createAdCard(ad) {
+    const card = document.createElement('div');
+    card.style.cssText =
+      'background:white;border:1px solid #ddd;border-radius:10px;padding:12px;margin-bottom:12px;';
+
+    if (ad.image_url) {
+      const img = document.createElement('img');
+      img.src = ad.image_url;
+      img.alt = ad.business_name;
+      img.style.cssText =
+        'width:100%;max-height:220px;object-fit:cover;border-radius:8px;';
+      card.appendChild(img);
+    }
+
+    const name = document.createElement('h3');
+    name.textContent = ad.business_name;
+    name.style.margin = '10px 0';
+
+    const description = document.createElement('p');
+    description.textContent = ad.description || '';
+
+    card.append(name, description);
+    return card;
+  }
+
+  approvedBusinessAds.forEach(ad => {
+    if (ad.ad_type === 'Homepage Banner') {
+      banner.appendChild(createAdCard(ad));
+    }
+
+    if (ad.ad_type === 'Featured Business') {
+      featured.appendChild(createAdCard(ad));
+    }
+
+    if (ad.ad_type === 'Category Advertisement') {
+      categoryBox.appendChild(createAdCard(ad));
+    }
+  });
+}
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
