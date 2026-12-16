@@ -1142,7 +1142,30 @@ function openAuthPopup() {
 function closeAuthPopup() {
   document.getElementById('authPopup').style.display = 'none';
 }
+async function forgotPassword() {
+  const email = document.getElementById('authEmail').value.trim();
+  const message = document.getElementById('authMessage');
 
+  if (!email) {
+    message.style.color = 'red';
+    message.textContent = 'Please enter your email address first.';
+    return;
+  }
+
+  message.style.color = '#087a3e';
+  message.textContent = 'Sending recovery email...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  if (error) {
+    message.style.color = 'red';
+    message.textContent = error.message;
+  } else {
+    message.textContent = 'Password recovery email sent. Check your inbox.';
+  }
+}
 function switchAuthMode() {
   authMode = authMode === 'login' ? 'register' : 'login';
 
