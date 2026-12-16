@@ -1195,6 +1195,7 @@ async function openSellerProfile() {
 
   document.getElementById('sellerProfile').style.display = 'block';
 loadMySellerPackages(user.id);
+ loadMyBusinessAdRequests(user.id);
   const requestsContainer = document.getElementById('myPromotionRequests');
   requestsContainer.textContent = 'Loading...';
 
