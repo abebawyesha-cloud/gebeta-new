@@ -474,7 +474,7 @@ async function requestSellerPackage(packageName, durationDays) {
   message.textContent =
     packageName + ' package request sent successfully. Waiting for admin approval.';
 }
-
+let approvedBusinessAds = [];
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
