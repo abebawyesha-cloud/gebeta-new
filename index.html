@@ -1239,7 +1239,7 @@ document.getElementById('authForm').addEventListener('submit', async function(ev
   if (!passwordRecoveryMode) return;
 
   event.preventDefault();
-
+if (passwordRecoveryMode) return;
   const newPassword = document.getElementById('authPassword').value;
   const message = document.getElementById('authMessage');
   const button = document.getElementById('authSubmit');
