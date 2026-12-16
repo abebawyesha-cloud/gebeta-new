@@ -1484,8 +1484,33 @@ document.getElementById('businessAdForm').addEventListener('submit', async funct
     return;
   }
 
-  const form = event.target;
-  const formData = new FormData(form);
+ const form = event.target;
+const formData = new FormData(form);
+
+const imageFile = formData.get('businessAdImage');
+let imageUrl = null;
+
+if (imageFile && imageFile.size > 0) {
+  const filePath = 'business-ads/' + user.id + '/' + Date.now() + '-' + imageFile.name;
+
+  const { error: uploadError } = await supabaseClient
+    .storage
+    .from('product-images')
+    .upload(filePath, imageFile);
+
+  if (uploadError) {
+    document.getElementById('businessAdMessage').textContent =
+      'Image upload failed: ' + uploadError.message;
+    return;
+  }
+
+  const { data: imageData } = supabaseClient
+    .storage
+    .from('product-images')
+    .getPublicUrl(filePath);
+
+  imageUrl = imageData.publicUrl;
+} 
 
   const { error } = await supabaseClient
     .from('business_ad_requests')
