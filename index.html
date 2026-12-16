@@ -541,14 +541,46 @@ let approvedBusinessAds = [];
 function filterProducts(category,button){
  const cards=document.querySelectorAll('.product');
  let visible=0;
+
  cards.forEach(card=>{
   const match=category==='All'||card.dataset.category===category;
   card.style.display=match?'block':'none';
   if(match)visible++;
  });
+
  document.getElementById('emptyMessage').style.display=visible?'none':'block';
+
  document.querySelectorAll('.filter').forEach(item=>item.classList.remove('active'));
  if(button)button.classList.add('active');
+
+ const categoryBox = document.getElementById('categoryAdvertisement');
+ categoryBox.innerHTML = '';
+
+ if(category !== 'All'){
+  approvedBusinessAds.forEach(ad=>{
+   if(ad.ad_type === 'Category Advertisement' && ad.category === category){
+    const card = document.createElement('div');
+    card.style.cssText = 'background:white;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px;';
+
+    if(ad.image_url){
+     const img = document.createElement('img');
+     img.src = ad.image_url;
+     img.alt = ad.business_name;
+     img.style.cssText = 'width:100%;max-height:180px;object-fit:cover;border-radius:8px;';
+     card.appendChild(img);
+    }
+
+    const title = document.createElement('h3');
+    title.textContent = ad.business_name;
+
+    const description = document.createElement('p');
+    description.textContent = ad.description || '';
+
+    card.append(title,description);
+    categoryBox.appendChild(card);
+   }
+  });
+ }
 }
 function searchProducts(){
  const query=document.getElementById('searchInput').value.toLowerCase().trim();
