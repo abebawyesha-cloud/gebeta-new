@@ -1532,7 +1532,8 @@ if (imageFile && imageFile.size > 0) {
       phone: formData.get('businessPhone'),
       ad_type: formData.get('adType'),
 description: formData.get('adDescription'),
-image_url: imageUrl
+image_url: imageUrl,
+category: formData.get('adCategory')
     });
 
   const message = document.getElementById('businessAdMessage');
