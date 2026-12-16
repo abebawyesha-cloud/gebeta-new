@@ -1058,7 +1058,7 @@ function switchAuthMode() {
       const result = await supabaseClient.auth.signUp({ email, password });
       if (result.error) throw result.error;
 
-      message.textContent = result.data.sessionቨ
+      message.textContent = result.data.session
         ? 'Account created. You are now logged in.'
         : 'Account created. Please check your email to confirm your account.';
 
