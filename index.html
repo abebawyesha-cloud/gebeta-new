@@ -1185,7 +1185,7 @@ function switchAuthMode() {
 }
  document.getElementById('authForm').addEventListener('submit', async function(event) {
   event.preventDefault();
-
+if (passwordRecoveryMode) return;
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   const message = document.getElementById('authMessage');
