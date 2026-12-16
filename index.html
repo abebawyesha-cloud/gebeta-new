@@ -1220,7 +1220,56 @@ function switchAuthMode() {
    button.textContent = authMode === 'login' ? 'Login' : 'Register'; 
   }
 });
- 
+ let passwordRecoveryMode = false;
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    passwordRecoveryMode = true;
+
+    document.getElementById('authPopup').style.display = 'flex';
+    document.getElementById('authTitle').textContent = 'Create New Password';
+    document.getElementById('authMessage').textContent = 'Enter your new password below.';
+    document.getElementById('authPassword').value = '';
+    document.getElementById('authPassword').placeholder = 'New password';
+    document.getElementById('authSubmit').textContent = 'Update Password';
+  }
+});
+
+document.getElementById('authForm').addEventListener('submit', async function(event) {
+  if (!passwordRecoveryMode) return;
+
+  event.preventDefault();
+
+  const newPassword = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+  const button = document.getElementById('authSubmit');
+
+  if (newPassword.length < 6) {
+    message.style.color = 'red';
+    message.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Updating...';
+
+  const { error } = await supabaseClient.auth.updateUser({
+    password: newPassword
+  });
+
+  button.disabled = false;
+  button.textContent = 'Update Password';
+
+  if (error) {
+    message.style.color = 'red';
+    message.textContent = error.message;
+  } else {
+    passwordRecoveryMode = false;
+    message.style.color = '#087a3e';
+    message.textContent = 'Password updated successfully. You can now login.';
+    document.getElementById('authPassword').value = '';
+  }
+});
 async function loadProductsFromDatabase() {
   const { data: products, error } = await supabaseClient
     .from('products')
