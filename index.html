@@ -1618,6 +1618,7 @@ category: formData.get('adCategory')
   form.reset();
 }); 
  loadProductsFromDatabase();
+ loadApprovedBusinessAds();
 checkAdminAccess();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
