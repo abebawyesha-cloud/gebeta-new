@@ -1220,56 +1220,124 @@ if (passwordRecoveryMode) return;
    button.textContent = authMode === 'login' ? 'Login' : 'Register'; 
   }
 });
- let passwordRecoveryMode = false;
+ 
+let passwordRecoveryMode = false;
+
+function showPasswordRecoveryForm() {
+  passwordRecoveryMode = true;
+
+  document.getElementById('authPopup').style.display = 'flex';
+  document.getElementById('authTitle').textContent = 'Create New Password';
+  document.getElementById('authMessage').style.color = '#087a3e';
+  document.getElementById('authMessage').textContent = 'Enter your new password below.';
+
+  document.getElementById('authEmail').required = false;
+  document.getElementById('authPassword').required = true;
+  document.getElementById('authPassword').value = '';
+  document.getElementById('authPassword').placeholder = 'New password';
+
+  document.getElementById('authSubmit').textContent = 'Update Password';
+  document.getElementById('authSwitchText').style.display = 'none';
+  document.getElementById('authSwitchButton').style.display = 'none';
+}
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (event === 'PASSWORD_RECOVERY') {
-    passwordRecoveryMode = true;
-
-    document.getElementById('authPopup').style.display = 'flex';
-    document.getElementById('authTitle').textContent = 'Create New Password';
-    document.getElementById('authMessage').textContent = 'Enter your new password below.';
-    document.getElementById('authPassword').value = '';
-    document.getElementById('authPassword').placeholder = 'New password';
-    document.getElementById('authSubmit').textContent = 'Update Password';
+    showPasswordRecoveryForm();
   }
 });
 
 document.getElementById('authForm').addEventListener('submit', async function(event) {
-  if (!passwordRecoveryMode) return;
-
   event.preventDefault();
 
-  const newPassword = document.getElementById('authPassword').value;
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
   const message = document.getElementById('authMessage');
   const button = document.getElementById('authSubmit');
 
-  if (newPassword.length < 6) {
-    message.style.color = 'red';
-    message.textContent = 'Password must be at least 6 characters.';
+  if (passwordRecoveryMode) {
+    if (password.length < 6) {
+      message.style.color = 'red';
+      message.textContent = 'Password must be at least 6 characters.';
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Updating...';
+
+    const { error } = await supabaseClient.auth.updateUser({
+      password: password
+    });
+
+    button.disabled = false;
+    button.textContent = 'Update Password';
+
+    if (error) {
+      message.style.color = 'red';
+      message.textContent = error.message;
+    } else {
+      passwordRecoveryMode = false;
+      message.style.color = '#087a3e';
+      message.textContent = 'Password updated successfully. You can now login.';
+
+      document.getElementById('authEmail').required = true;
+      document.getElementById('authPassword').value = '';
+      document.getElementById('authPassword').placeholder = 'Password';
+      document.getElementById('authTitle').textContent = 'Login to Gebeta';
+      document.getElementById('authSubmit').textContent = 'Login';
+      document.getElementById('authSwitchText').style.display = '';
+      document.getElementById('authSwitchButton').style.display = '';
+      document.getElementById('authSwitchText').textContent = "Don't have an account?";
+      document.getElementById('authSwitchButton').textContent = 'Register';
+      authMode = 'login';
+    }
+
     return;
   }
 
   button.disabled = true;
-  button.textContent = 'Updating...';
+  button.textContent = 'Please wait...';
+  message.style.color = '#087a3e';
+  message.textContent = 'Please wait...';
 
-  const { error } = await supabaseClient.auth.updateUser({
-    password: newPassword
-  });
+  try {
+    if (authMode === 'register') {
+      const result = await supabaseClient.auth.signUp({
+        email: email,
+        password: password
+      });
 
-  button.disabled = false;
-  button.textContent = 'Update Password';
+      if (result.error) throw result.error;
 
-  if (error) {
+      message.textContent = result.data.session
+        ? 'Account created. You are now logged in.'
+        : 'Account created. Please check your email to confirm your account.';
+
+    } else {
+      const result = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (result.error) throw result.error;
+
+      closeAuthPopup();
+      alert('Login successful!');
+    }
+
+  } catch (error) {
     message.style.color = 'red';
     message.textContent = error.message;
-  } else {
-    passwordRecoveryMode = false;
-    message.style.color = '#087a3e';
-    message.textContent = 'Password updated successfully. You can now login.';
-    document.getElementById('authPassword').value = '';
+
+  } finally {
+    button.disabled = false;
+
+    if (!passwordRecoveryMode) {
+      button.textContent = authMode === 'login' ? 'Login' : 'Register';
+    }
   }
 });
+
 async function loadProductsFromDatabase() {
   const { data: products, error } = await supabaseClient
     .from('products')
